@@ -4,7 +4,7 @@ const E=c=>({e:c}),er=v=>v?.e;
 const R=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[A-Z]\$?[1-9]\d{0,2})?)(?![A-Za-z0-9_.(])|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
 const at=s=>[s.charCodeAt(0)-64,+s.slice(1)];
 const NR=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
-const EP=Date.UTC(1899,11,30);
+const EP=-2209161600000;
 function P(s){
 const t=[],r=[];let m;R.lastIndex=0;
 while(R.lastIndex<s.length&&(m=R.exec(s))){t.push(m);if(m[3])r.push(m[3]);}
@@ -64,7 +64,7 @@ if(typeof v=='boolean')return v?1:0;
 const m=NR.exec(v);
 return m?m[2]=='%'?+m[1]/100:+m[1]:E('#VALUE!');
 };
-const T=v=>typeof v=='string'?v:v==null?'':er(v)?v:typeof v=='boolean'?(v?'TRUE':'FALSE'):v===0?'0':String(Number(v.toPrecision(15)));
+const T=v=>typeof v=='string'?v:v==null?'':er(v)?v:typeof v=='boolean'?(v?'TRUE':'FALSE'):''+(+v.toPrecision(15));
 const B=v=>{
 if(typeof v=='boolean')return v;
 if(er(v))return v;
@@ -239,7 +239,7 @@ const x=N(V(n[2]));
 return er(x)?x:-x||0;
 }
 case'p':{const x=N(V(n[1]));return er(x)?x:x/100;}
-case'f':return Object.hasOwn(Fn,n[1])?Fn[n[1]](n[2]):E('#NAME?');
+case'f':return Fn[n[1]]?Fn[n[1]](n[2]):E('#NAME?');
 case'b':return y(n[1],V(n[2]),V(n[3]));
 }
 }
@@ -266,7 +266,7 @@ const v=G(...at(r));
 return r+'\t'+(er(v)?v.e:typeof v=='string'?JSON.stringify(v):typeof v=='boolean'?(v?'TRUE':'FALSE'):''+v)+'\n';
 }).join('');
 }
-for(const id of fs.readdirSync(ID).sort()){
+for(const id of fs.readdirSync(ID)){
 fs.mkdirSync(OD+'/'+id,{recursive:true});
 fs.writeFileSync(OD+'/'+id+'/values.txt',W(fs.readFileSync(ID+'/'+id+'/workbook.txt','utf8')));
 }
